@@ -15,14 +15,14 @@ spec:
     spec:
       initContainers:
         - name: wait-for-postgres
-          image: busybox:1.36
+          image: docker.io/mquinteror1000/tsic-sample-backend:43db3a24231a35868f950d5ee77d71e1855e4ba3
           command:
             - sh
             - -c
             - until nc -z postgres-headless 5432; do echo "Esperando a PostgreSQL..."; sleep 3; done
       containers:
         - name: backend
-          image: docker.io/mquinteror1000/tsic-sample-backend:init
+          image: docker.io/mquinteror1000/tsic-sample-backend:43db3a24231a35868f950d5ee77d71e1855e4ba3
           ports:
             - containerPort: 5000
           env:
