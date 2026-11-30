@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tsic-sample-frontend
+  namespace: proyecto-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tsic-sample-frontend
+  template:
+    metadata:
+      labels:
+        app: tsic-sample-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: docker.io/mquinteror1000/tsic-sample-frontend:init
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tsic-sample-frontend-svc
+  namespace: proyecto-test
+spec:
+  type: ClusterIP
+  selector:
+    app: tsic-sample-frontend
+  ports:
+    - port: 80
+      targetPort: 80
