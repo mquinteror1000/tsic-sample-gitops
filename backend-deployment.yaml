@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: docker.io/mquinteror1000/tsic-sample-backend:init
+          image: docker.io/mquinteror1000/tsic-sample-backend:1df430440b225ed9bb848631b1f7aba595ae558e
           ports:
             - containerPort: 5000
           env:
