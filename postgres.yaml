@@ -4,7 +4,7 @@ metadata:
   name: tsic-sample-db-config
   namespace: proyecto-test
 data:
-  DB_HOST: postgres-headless
+  DB_HOST: tsic-sample-postgres-headless
   DB_PORT: "5432"
   DB_NAME: sampledb
 ---
@@ -21,7 +21,7 @@ stringData:
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres-headless
+  name: tsic-sample-postgres-headless
   namespace: proyecto-test
 spec:
   clusterIP: None
@@ -34,7 +34,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres-service
+  name: tsic-sample-postgres-svc
   namespace: proyecto-test
 spec:
   type: ClusterIP
@@ -50,7 +50,7 @@ metadata:
   name: tsic-sample-postgres
   namespace: proyecto-test
 spec:
-  serviceName: postgres-headless
+  serviceName: tsic-sample-postgres-headless
   replicas: 1
   selector:
     matchLabels:
