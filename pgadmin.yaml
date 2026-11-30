@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tsic-sample-pgadmin-secret
+  namespace: proyecto-test
+type: Opaque
+stringData:
+  PGADMIN_DEFAULT_EMAIL: admin@cafetsic.com
+  PGADMIN_DEFAULT_PASSWORD: pgadmin123
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-pgadmin-data
+  namespace: proyecto-test
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: nfs-csi
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tsic-sample-pgadmin
+  namespace: proyecto-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tsic-sample-pgadmin
+  template:
+    metadata:
+      labels:
+        app: tsic-sample-pgadmin
+    spec:
+      containers:
+        - name: pgadmin
+          image: dpage/pgadmin4:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: PGADMIN_CONFIG_PROXY_X_PROTO
+              value: "1"
+            - name: PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION
+              value: "False"
+          envFrom:
+            - secretRef:
+                name: tsic-sample-pgadmin-secret
+          volumeMounts:
+            - name: pgadmin-storage
+              mountPath: /var/lib/pgadmin
+      volumes:
+        - name: pgadmin-storage
+          persistentVolumeClaim:
+            claimName: pvc-pgadmin-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tsic-sample-pgadmin-svc
+  namespace: proyecto-test
+spec:
+  type: ClusterIP
+  selector:
+    app: tsic-sample-pgadmin
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pgadmin-ingress
+  namespace: proyecto-test
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: pgadmin.cafetsic.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tsic-sample-pgadmin-svc
+                port:
+                  number: 80
