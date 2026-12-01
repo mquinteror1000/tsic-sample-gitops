@@ -18,6 +18,13 @@ spec:
           image: docker.io/mquinteror1000/tsic-sample-frontend:dbf2e494f13b35f1f31e6b402aab758fd0bf6de9
           ports:
             - containerPort: 80
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
 ---
 apiVersion: v1
 kind: Service

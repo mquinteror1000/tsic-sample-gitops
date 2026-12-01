@@ -53,6 +53,13 @@ spec:
                 secretKeyRef:
                   name: tsic-sample-db-secret
                   key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
           readinessProbe:
             httpGet:
               path: /health
@@ -78,6 +85,3 @@ spec:
   ports:
     - port: 5000
       targetPort: 5000
-
-
-
