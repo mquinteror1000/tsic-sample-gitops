@@ -78,10 +78,14 @@ kind: Service
 metadata:
   name: tsic-sample-backend-svc
   namespace: proyecto-test
+  labels:
+    app: tsic-sample-backend
 spec:
   type: ClusterIP
   selector:
     app: tsic-sample-backend
   ports:
-    - port: 5000
+    - name: http
+      port: 5000
+      protocol: TCP
       targetPort: 5000
