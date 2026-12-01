@@ -22,7 +22,7 @@ spec:
             - until pg_isready -h tsic-sample-postgres-headless -p 5432 -U sampleuser; do echo "Esperando a PostgreSQL..."; sleep 3; done
       containers:
         - name: backend
-          image: docker.io/mquinteror1000/tsic-sample-backend:43db3a24231a35868f950d5ee77d71e1855e4ba3
+          image: docker.io/mquinteror1000/tsic-sample-backend:07c34c224fd905465cd00ce8d2d12fc098f95847
           ports:
             - containerPort: 5000
           env:
