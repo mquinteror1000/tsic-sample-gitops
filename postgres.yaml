@@ -9,16 +9,6 @@ data:
   DB_NAME: sampledb
 ---
 apiVersion: v1
-kind: Secret
-metadata:
-  name: tsic-sample-db-secret
-  namespace: proyecto-test
-type: Opaque
-stringData:
-  DB_USER: sampleuser
-  DB_PASSWORD: sampleuser123
----
-apiVersion: v1
 kind: Service
 metadata:
   name: tsic-sample-postgres-headless
